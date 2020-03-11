@@ -1,1 +1,5 @@
-Welcome to the SimpleStateMachineLibrary wiki!
+## Documentation
+* [[StateMachine]]
+* [[State]]
+* [[Transition]]
+* [[Data]]
