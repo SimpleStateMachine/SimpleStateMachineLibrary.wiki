@@ -51,6 +51,7 @@
 ## Entry
 Triggered after invoke transition. You can set many action for one state, but transition will be invoke that was called last
 ### Action Syntax
+[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Invoke)
 ```C#
  void ActionOnEtnry(State state, Dictionary<string, object> parameters)
  {
@@ -73,6 +74,7 @@ Triggered after invoke transition. You can set many action for one state, but tr
 ## Exit
 Triggered after entry to state. You can set many action for one state, but transition will be invoke that was called last
 ### Action Syntax
+[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Invoke)
 ```C#
  void ActionOnExit(State state, Dictionary<string, object> parameters)
  {
