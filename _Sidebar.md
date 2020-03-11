@@ -13,6 +13,7 @@
 * [[Create]]
 * [[Delete]]
 * [[Change]]
-### Other
+### StateMachine
 * [[Logging]]
+* [[Change State]]
 
