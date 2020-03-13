@@ -7,13 +7,13 @@
 ## Create
 You can add transition set states object or states name
 ```C#
-//Throw exeption if state already exist
+//Throw exeption if transition already exist
 Transition transition1 = stateMachine.AddTransition("Transition1", state1, state2);
 Transition transition1 = stateMachine.AddTransition("Transition1", "state1", state2);
 Transition transition1 = stateMachine.AddTransition("Transition1", state1, "state2");
 Transition transition1 = stateMachine.AddTransition("Transition1", "state1", "state2");
 
-//Return null if state already exist
+//Return null if transition already exist
 Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, state2);
 Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", "state1", state2);
 Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, "state2");
@@ -22,33 +22,45 @@ Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transit
 
 You can add transition from this state
 ```C#
-//Throw exeption if state already exist
+//Throw exeption if transition already exist
 Transition transition1 = state1.AddTransitionFromThis("Transition1", state2);
 Transition transition1 = state1.AddTransitionFromThis("Transition1", "state2");
 
-//Return null if state already exist
+//Return null if transition already exist
 Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", state2);
 Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", "state2");
 ```
 
 You can add transition to this state
 ```C#
-//Throw exeption if state already exist
+//Throw exeption if transition already exist
 Transition transition1 = state2.AddTransitionToThis("Transition1", state1);
 Transition transition1 = state2.AddTransitionToThis("Transition1", "state1");
 
-//Return null if state already exist
+//Return null if transition already exist
 Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", state1);
 Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", "state1");
 ```
 
 ## Get
 ```C#
- //Throw exeption if state not found
- State state1 = stateMachine.GetState("State1");
+ //Throw exeption if transition not found
+Transition transition1 = stateMachine.GetTransition("Transition1");
 
- //Return null if state not found
- State state1 = stateMachine.TryGetState("State1", out bool result);
+ //Return null if transition not found
+Transition transition1 = stateMachine.TryGetTransition("Transition1", out bool result);
+```
+
+
+You can get all transitions from state
+```C#
+//Throw exeption if state not found
+Dictionary<string, Transition> transitions = stateMachine.GetTransitionsFromState(state1);
+Dictionary<string, Transition> transitions = stateMachine.GetTransitionsFromState("State1");
+
+//Return empty dictionary if state not found
+Dictionary<string, Transition> transitions = stateMachine.TryGetTransitionsFromState(state1, out bool result);
+Dictionary<string, Transition> transitions = stateMachine.TryGetTransitionsFromState("State1", out bool result);
 ```
 
 ## Delete
