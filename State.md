@@ -89,6 +89,11 @@ State state1 = stateMachine.AddState("State1", actionOnExit: ActionOnExit);
 //you can set action after add
 State state1 = stateMachine.AddState("State1").OnExit(ActionOnExit);
 
-state1.OnExit(ActionOnExit); 
-  
+state1.OnExit(ActionOnExit);  
+```
+
+You can say actions on entry and exit together with add
+```C#
+
+State state1 = stateMachine.AddState("State1",actionOnEntry: ActionOnEtnry, actionOnExit: ActionOnExit);
 ```
