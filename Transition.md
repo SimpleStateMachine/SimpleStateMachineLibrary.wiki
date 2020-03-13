@@ -54,11 +54,11 @@ Transition transition1 = stateMachine.TryGetTransition("Transition1", out bool r
 
 You can get all transitions from state
 ```C#
-//Throw exeption if state not found
+//Throw exeption if transitions not found
 Dictionary<string, Transition> transitions = stateMachine.GetTransitionsFromState(state1);
 Dictionary<string, Transition> transitions = stateMachine.GetTransitionsFromState("State1");
 
-//Return empty dictionary if state not found
+//Return empty dictionary if transitions not found
 Dictionary<string, Transition> transitions = stateMachine.TryGetTransitionsFromState(state1, out bool result);
 Dictionary<string, Transition> transitions = stateMachine.TryGetTransitionsFromState("State1", out bool result);
 ```
