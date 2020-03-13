@@ -152,7 +152,7 @@ state.StateMachine.InvokeTransition(transition1);
 transition1.Invoke();
 ```
 ## Parameters
-You can add parameters for Invoke Transition.
+You can add parameters for invoke transition.
 #### It's parameters will be use in:
 * Invoke Transition
 * Entry State
