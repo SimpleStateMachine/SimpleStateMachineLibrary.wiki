@@ -123,19 +123,39 @@ transition1.TryDelete(out bool result);
 Triggered on transition from state. You can set many action for one transition
 ### Action Syntax
 ```C#
-void ActionOnTransitionInvoke(Transition transition, Dictionary<string, object> parameters)
+void ActionOnInvoke(Transition transition, Dictionary<string, object> parameters)
 {
 
 }
 ```
 ### Add action
 ```C#
- //you can set action with add
- State state1 = stateMachine.AddState("State1", actionOnEntry: ActionOnEtnry);
 
- //you can set action after add
- State state1 = stateMachine.AddState("State1").OnEntry(ActionOnEtnry);
+//From State
 
- state1.OnEntry(ActionOnEtnry); 
-  
+Transition transition1 = stateMachine.AddTransition("Transition1", state1, state2, ActionOnInvoke);
+Transition transition1 = stateMachine.AddTransition("Transition1", "state1", state2, ActionOnInvoke);
+Transition transition1 = stateMachine.AddTransition("Transition1", state1, "state2", ActionOnInvoke);
+Transition transition1 = stateMachine.AddTransition("Transition1", "state1", "state2", ActionOnInvoke);
+
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, state2, ActionOnInvoke);
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", "state1", state2, ActionOnInvoke);
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, "state2", ActionOnInvoke);
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", "state1", "state2", ActionOnInvoke);
+
+//From this state
+
+Transition transition1 = state1.AddTransitionFromThis("Transition1", state2, ActionOnInvoke);
+Transition transition1 = state1.AddTransitionFromThis("Transition1", "state2", ActionOnInvoke);
+
+Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", state2, ActionOnInvoke);
+Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", "state2", ActionOnInvoke);
+
+//To this state
+
+Transition transition1 = state2.AddTransitionToThis("Transition1", state1, ActionOnInvoke);
+Transition transition1 = state2.AddTransitionToThis("Transition1", "state1", ActionOnInvoke);
+
+Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", state1, ActionOnInvoke);
+Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", "state1", ActionOnInvoke);
 ```
