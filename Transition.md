@@ -3,6 +3,7 @@
 * [Get](#Get)
 * [Delete](#Delete)
 * [Invoke](#Invoke)
+* [Parameters](#Parameters)
 
 ## Create
 You can add transition set states object or states name
