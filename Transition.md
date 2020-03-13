@@ -130,13 +130,12 @@ void ActionOnTransitionInvoke(Transition transition, Dictionary<string, object> 
 ```
 ### Add action
 ```C#
- //you can set action with add. Throw exeption if ActionOnEtnry is null
+ //you can set action with add
  State state1 = stateMachine.AddState("State1", actionOnEntry: ActionOnEtnry);
 
- //you can set action after add. Throw exeption if  ActionOnEtnry is null
+ //you can set action after add
  State state1 = stateMachine.AddState("State1").OnEntry(ActionOnEtnry);
 
- //Throw exeption ActionOnEtnry is null
  state1.OnEntry(ActionOnEtnry); 
   
 ```
