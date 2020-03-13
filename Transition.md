@@ -44,10 +44,10 @@ Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transit
 
 ## Get
 ```C#
- //Throw exeption if transition not found
+//Throw exeption if transition not found
 Transition transition1 = stateMachine.GetTransition("Transition1");
 
- //Return null if transition not found
+//Return null if transition not found
 Transition transition1 = stateMachine.TryGetTransition("Transition1", out bool result);
 ```
 
@@ -79,7 +79,7 @@ You can get all transitions to this state
 //From state machine
 
 //Throw exeption if transitions not found
- Dictionary<string, Transition> transitions = stateMachine.GetTransitionsToState(state2);
+Dictionary<string, Transition> transitions = stateMachine.GetTransitionsToState(state2);
 Dictionary<string, Transition> transitions = stateMachine.GetTransitionsToState("State2");
 
 //Return empty dictionary if transitions not found
