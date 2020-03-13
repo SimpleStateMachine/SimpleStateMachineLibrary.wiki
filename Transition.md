@@ -5,15 +5,30 @@
 * [Invoke](#Invoke)
 
 ## Create
+You can add transition set states object or states name
 ```C#
- //Throw exeption if state already exist
- Transition transition1 = stateMachine.AddTransition("Transition1", state1, state2);
- Transition transition1 = stateMachine.AddTransition("Transition1", "state1", state2);
- Transition transition1 = stateMachine.AddTransition("Transition1", state1, "state2");
- Transition transition1 = stateMachine.AddTransition("Transition1", "state1", "state2");
+//Throw exeption if state already exist
+Transition transition1 = stateMachine.AddTransition("Transition1", state1, state2);
+Transition transition1 = stateMachine.AddTransition("Transition1", "state1", state2);
+Transition transition1 = stateMachine.AddTransition("Transition1", state1, "state2");
+Transition transition1 = stateMachine.AddTransition("Transition1", "state1", "state2");
 
- //Return null if state already exist
- State state1 = stateMachine.TryAddState(out bool result, "State1");
+//Return null if state already exist
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, state2);
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", "state1", state2);
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, "state2");
+Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", "state1", "state2");
+```
+
+You can add transition from this state
+```C#
+//Throw exeption if state already exist
+Transition transition1 = state1.AddTransitionFromThis("Transition1", state2);
+Transition transition1 = state1.AddTransitionFromThis("Transition1", "state2");
+
+//Return null if state already exist
+Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", state2);
+Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", "state2");
 ```
 
 ## Get
