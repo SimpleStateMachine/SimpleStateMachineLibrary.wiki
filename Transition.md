@@ -161,3 +161,14 @@ Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transit
 ```
 
 ## Invoke
+
+```C#
+
+state.StateMachine.InvokeTransition("Transition1");
+
+state.StateMachine.InvokeTransition(transition1);
+
+transition1.Invoke();
+```
+
+
