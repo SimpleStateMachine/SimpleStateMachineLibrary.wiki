@@ -131,33 +131,13 @@ void ActionOnInvoke(Transition transition, Dictionary<string, object> parameters
 ### Add action
 ```C#
 
-//From State
-
+//you can set action with add
 Transition transition1 = stateMachine.AddTransition("Transition1", state1, state2, ActionOnInvoke);
-Transition transition1 = stateMachine.AddTransition("Transition1", "state1", state2, ActionOnInvoke);
-Transition transition1 = stateMachine.AddTransition("Transition1", state1, "state2", ActionOnInvoke);
-Transition transition1 = stateMachine.AddTransition("Transition1", "state1", "state2", ActionOnInvoke);
 
-Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, state2, ActionOnInvoke);
-Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", "state1", state2, ActionOnInvoke);
-Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", state1, "state2", ActionOnInvoke);
-Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transition1", "state1", "state2", ActionOnInvoke);
+//you can set action after add
+Transition transition1 = stateMachine.AddTransition("Transition1", state1, state2).OnInvoke(ActionOnInvoke);
 
-//From this state
-
-Transition transition1 = state1.AddTransitionFromThis("Transition1", state2, ActionOnInvoke);
-Transition transition1 = state1.AddTransitionFromThis("Transition1", "state2", ActionOnInvoke);
-
-Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", state2, ActionOnInvoke);
-Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", "state2", ActionOnInvoke);
-
-//To this state
-
-Transition transition1 = state2.AddTransitionToThis("Transition1", state1, ActionOnInvoke);
-Transition transition1 = state2.AddTransitionToThis("Transition1", "state1", ActionOnInvoke);
-
-Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", state1, ActionOnInvoke);
-Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", "state1", ActionOnInvoke);
+transition1.OnInvoke(ActionOnInvoke);
 ```
 
 ## Invoke
