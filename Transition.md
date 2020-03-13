@@ -53,6 +53,7 @@ Transition transition1 = stateMachine.TryGetTransition("Transition1", out bool r
 
 
 You can get all transitions from state
+From state machine
 ```C#
 //Throw exeption if transitions not found
 Dictionary<string, Transition> transitions = stateMachine.GetTransitionsFromState(state1);
@@ -62,6 +63,16 @@ Dictionary<string, Transition> transitions = stateMachine.GetTransitionsFromStat
 Dictionary<string, Transition> transitions = stateMachine.TryGetTransitionsFromState(state1, out bool result);
 Dictionary<string, Transition> transitions = stateMachine.TryGetTransitionsFromState("State1", out bool result);
 ```
+From state:
+```C#
+//Throw exeption if transitions not found
+Dictionary<string, Transition> transitions = state1.GetTransitionsFromThis();
+
+//Return empty dictionary if transitions not found
+Dictionary<string, Transition> transitions = state1.TryGetTransitionsFromThis(out bool result);
+```
+ 
+            
 
 ## Delete
 ### Delete with name
