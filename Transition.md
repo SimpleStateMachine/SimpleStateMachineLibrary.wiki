@@ -101,10 +101,10 @@ Dictionary<string, Transition> transitions = state2.TryGetTransitionsToThis(out 
 ### Delete with name
 ```C#
 
- //Throw exeption if state not found
- stateMachine.DeleteState("State1");
+ //Throw exeption if transition not found
+stateMachine.DeleteTransition("Transition1");
 
- stateMachine.TryDeleteState("State1");
+stateMachine.DeleteTransition(transition1);
 
 ```
 ### Delete with object
