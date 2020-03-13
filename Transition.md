@@ -177,5 +177,5 @@ StateMachine.InvokeTransition("Transition3").AddParameter("Key1", Value1).AddPar
 ```
 Or mixed addition
 ```C#
-StateMachine.InvokeTransition("Transition1", parameters).AddParameters(parameters2).AddParameter("Key1", Value1);
+StateMachine.InvokeTransition("Transition1", parameters).AddParameter("Key1", Value1).AddParameters(parameters2).AddParameter("Key2", Value2);
 ```
