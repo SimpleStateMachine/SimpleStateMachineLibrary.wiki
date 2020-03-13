@@ -152,4 +152,30 @@ state.StateMachine.InvokeTransition(transition1);
 transition1.Invoke();
 ```
 ## Parameters
+You can add parameters for Invoke Transition.
+#### It's parameters will be use in:
+* Invoke Transition
+* Entry State
+* Exit State
 
+Parameters it's collection of keys and values
+```C#
+//Example
+Dictionary<string, object> parameters = new Dictionary<string, object>() { { "Key1", Value1 } };
+```
+You can set parameters with any invoke
+```C#
+StateMachine.InvokeTransition("Transition1", parameters);
+```
+After any invoke
+```C#
+StateMachine.InvokeTransition("Transition3").AddParameters(parameters);
+```
+You can add parameters one by one
+```C#
+StateMachine.InvokeTransition("Transition3").AddParameter("Key1", Value1).AddParameter("Key2", Value1)
+```
+Or mixed addition
+```C#
+StateMachine.InvokeTransition("Transition1", parameters).AddParameters(parameters2).AddParameter("Key1", Value1);
+```
