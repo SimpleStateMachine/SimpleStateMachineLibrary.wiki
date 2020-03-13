@@ -100,26 +100,23 @@ Dictionary<string, Transition> transitions = state2.TryGetTransitionsToThis(out 
 ## Delete
 ### Delete with name
 ```C#
-
  //Throw exeption if transition not found
 stateMachine.DeleteTransition("Transition1");
 
-stateMachine.DeleteTransition(transition1);
-
+stateMachine.TryDeleteTransition("Transition1");
 ```
 ### Delete with object
 ```C#
 
- //Throw exeption if state not found
- stateMachine.DeleteState(state1);
+//Throw exeption if transition not found
+stateMachine.DeleteTransition(transition1);
 
- stateMachine.TryDeleteState(state1);
+stateMachine.TryDeleteTransition(transition1);
 
- //Throw exeption if state already delete from state machine
- state1.Delete();
+//Throw exeption if transition already delete from state machine
+transition1.Delete();
 
- state1.TryDelete(out bool result);
-
+transition1.TryDelete(out bool result);
 ```
 
 ## Entry
