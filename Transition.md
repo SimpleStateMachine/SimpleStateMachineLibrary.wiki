@@ -120,7 +120,7 @@ transition1.TryDelete(out bool result);
 ```
 
 ## Entry
-Triggered after invoke transition. You can set many action for one state, but transition will be invoke that was called last
+Triggered on transition from state. You can set many action for one transition
 ### Action Syntax
 [Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Invoke)
 ```C#
@@ -140,28 +140,5 @@ Triggered after invoke transition. You can set many action for one state, but tr
 
  //Throw exeption ActionOnEtnry is null
  state1.OnEntry(ActionOnEtnry); 
-  
-```
-## Exit
-Triggered after entry to state. You can set many action for one state, but transition will be invoke that was called last
-### Action Syntax
-[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Invoke)
-```C#
- void ActionOnExit(State state, Dictionary<string, object> parameters)
- {
-  //you need invoke transition in entry or exit action, differently work state machine will be end
-  state.StateMachine.InvokeTransition("Transition1");
- }
-```
-### Add action
-```C#
- //you can set action with add. Throw exeption if ActionOnExitis null
- State state1 = stateMachine.AddState("State1", actionOnExit: ActionOnExit);
-
- //you can set action after add. Throw exeption if  ActionOnExitis null
- State state1 = stateMachine.AddState("State1").OnExit(ActionOnExit);
-
- //Throw exeption ActionOnExitis null
- state1.OnExit(ActionOnExit); 
   
 ```
