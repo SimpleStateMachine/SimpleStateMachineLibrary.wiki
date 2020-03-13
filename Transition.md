@@ -51,8 +51,7 @@ Transition transition1 = stateMachine.GetTransition("Transition1");
 Transition transition1 = stateMachine.TryGetTransition("Transition1", out bool result);
 ```
 
-
-You can get all transitions from state
+You can get all transitions from this state
 
 ```C#
 //From state machine
@@ -72,6 +71,28 @@ Dictionary<string, Transition> transitions = state1.GetTransitionsFromThis();
 
 //Return empty dictionary if transitions not found
 Dictionary<string, Transition> transitions = state1.TryGetTransitionsFromThis(out bool result);
+```
+
+You can get all transitions to this state
+
+```C#
+//From state machine
+
+//Throw exeption if transitions not found
+ Dictionary<string, Transition> transitions = stateMachine.GetTransitionsToState(state2);
+Dictionary<string, Transition> transitions = stateMachine.GetTransitionsToState("State2");
+
+//Return empty dictionary if transitions not found
+Dictionary<string, Transition> transitions = stateMachine.GetTransitionsToState(state2, out bool result);
+Dictionary<string, Transition> transitions = stateMachine.GetTransitionsToState("State2", out bool result);
+
+//From state
+
+//Throw exeption if transitions not found
+Dictionary<string, Transition> transitions = state2.GetTransitionsToThis();
+
+//Return empty dictionary if transitions not found
+Dictionary<string, Transition> transitions = state2.TryGetTransitionsToThis(out bool result);
 ```
  
             
