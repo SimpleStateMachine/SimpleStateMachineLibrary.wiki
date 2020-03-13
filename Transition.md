@@ -159,3 +159,5 @@ Transition transition1 = state2.AddTransitionToThis("Transition1", "state1", Act
 Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", state1, ActionOnInvoke);
 Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", "state1", ActionOnInvoke);
 ```
+
+## Invoke
