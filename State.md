@@ -51,7 +51,7 @@ state1.TryDelete(out bool result);
 ## Entry
 Triggered after invoke transition. You can set many action for one state, but transition will be invoke that was called last
 ### Action Syntax
-[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Invoke)
+[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Parameters)
 ```C#
 void ActionOnEtnry(State state, Dictionary<string, object> parameters)
 {
@@ -73,7 +73,7 @@ state1.OnEntry(ActionOnEtnry);
 ## Exit
 Triggered after entry to state. You can set many action for one state, but transition will be invoke that was called last
 ### Action Syntax
-[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Invoke)
+[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Parameters)
 ```C#
 void ActionOnExit(State state, Dictionary<string, object> parameters)
 {
