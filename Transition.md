@@ -163,11 +163,11 @@ Parameters it's collection of keys and values
 //Example
 Dictionary<string, object> parameters = new Dictionary<string, object>() { { "Key1", Value1 } };
 ```
-You can set parameters with any invoke
+You can set parameters with invoke
 ```C#
 StateMachine.InvokeTransition("Transition1", parameters);
 ```
-After any invoke
+After invoke 
 ```C#
 StateMachine.InvokeTransition("Transition3").AddParameters(parameters);
 ```
