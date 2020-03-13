@@ -122,13 +122,11 @@ transition1.TryDelete(out bool result);
 ## Entry
 Triggered on transition from state. You can set many action for one transition
 ### Action Syntax
-[Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Invoke)
 ```C#
- void ActionOnEtnry(State state, Dictionary<string, object> parameters)
- {
-  //you need invoke transition in entry or exit action, differently work state machine will be end
-  state.StateMachine.InvokeTransition("Transition1");
- }
+void ActionOnTransitionInvoke(Transition transition, Dictionary<string, object> parameters)
+{
+
+}
 ```
 ### Add action
 ```C#
