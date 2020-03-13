@@ -61,13 +61,12 @@ void ActionOnEtnry(State state, Dictionary<string, object> parameters)
 ```
 ### Add action
 ```C#
-//you can set action with add. Throw exeption if ActionOnEtnry is null
+//you can set action with add
 State state1 = stateMachine.AddState("State1", actionOnEntry: ActionOnEtnry);
 
-//you can set action after add. Throw exeption if  ActionOnEtnry is null
+//you can set action after add
 State state1 = stateMachine.AddState("State1").OnEntry(ActionOnEtnry);
 
-//Throw exeption ActionOnEtnry is null
 state1.OnEntry(ActionOnEtnry); 
   
 ```
@@ -84,13 +83,12 @@ void ActionOnExit(State state, Dictionary<string, object> parameters)
 ```
 ### Add action
 ```C#
-//you can set action with add. Throw exeption if ActionOnExitis null
+//you can set action with add
 State state1 = stateMachine.AddState("State1", actionOnExit: ActionOnExit);
 
-//you can set action after add. Throw exeption if  ActionOnExitis null
+//you can set action after add
 State state1 = stateMachine.AddState("State1").OnExit(ActionOnExit);
 
-//Throw exeption ActionOnExitis null
 state1.OnExit(ActionOnExit); 
   
 ```
