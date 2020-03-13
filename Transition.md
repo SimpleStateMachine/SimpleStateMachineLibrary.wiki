@@ -31,6 +31,17 @@ Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Trans
 Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Transition1", "state2");
 ```
 
+You can add transition to this state
+```C#
+//Throw exeption if state already exist
+Transition transition1 = state2.AddTransitionToThis("Transition1", state1);
+Transition transition1 = state2.AddTransitionToThis("Transition1", "state1");
+
+//Return null if state already exist
+Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", state1);
+Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", "state1");
+```
+
 ## Get
 ```C#
  //Throw exeption if state not found
