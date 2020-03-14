@@ -7,7 +7,7 @@ Data need for sharing between states.
 * [Delete](#Delete)
 * [Change](#Change)
 
-## Create
+### Create
 ```C#
 //Throw exeption if data already exist
 Data data = stateMachine.AddData("Key1", Value1);
@@ -16,7 +16,7 @@ Data data = stateMachine.AddData("Key1", Value1);
 Data data = stateMachine.TryAddData(out bool result, "Key1", Value1);
 ```
 
-## Get
+### Get
 ```C#
 //Throw exeption if data not found
 Data data = stateMachine.GetData("Key1");
@@ -25,8 +25,8 @@ Data data = stateMachine.GetData("Key1");
 Data data = stateMachine.TryGetData("Key1", out bool result);
 ```
 
-## Delete
-### Delete with name
+### Delete
+#### Delete with name
 ```C#
 
 //Throw exeption if data not found
@@ -35,7 +35,7 @@ stateMachine.DeleteData("Key1");
 stateMachine.TryDeleteData("Key1", out bool result);;
 
 ```
-### Delete with object
+#### Delete with object
 ```C#
 
 //Throw exeption if state not found
@@ -50,15 +50,15 @@ data.TryDelete(out bool result);
 
 ```
 
-## Change
-### Action Syntax
+### Change
+#### Action Syntax
 ```C#
 void ActionOnChange(Data data, object newValue)
 {
 
 }
 ```
-### Add action
+#### Add action
 ```C#
 //you can set action with add
 Data data = stateMachine.AddData("Key1", Value1, ActionOnChange);
