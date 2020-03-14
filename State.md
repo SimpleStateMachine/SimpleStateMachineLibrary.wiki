@@ -14,7 +14,7 @@ State state1 = stateMachine.AddState("State1");
 State state1 = stateMachine.TryAddState(out bool result, "State1");
 ```
 
-## Get
+### Get
 ```C#
 //Throw exeption if state not found
 State state1 = stateMachine.GetState("State1");
@@ -23,8 +23,8 @@ State state1 = stateMachine.GetState("State1");
 State state1 = stateMachine.TryGetState("State1", out bool result);
 ```
 
-## Delete
-### Delete with name
+### Delete
+#### Delete with name
 ```C#
 
 //Throw exeption if state not found
@@ -33,7 +33,7 @@ stateMachine.DeleteState("State1");
 stateMachine.TryDeleteState("State1");
 
 ```
-### Delete with object
+#### Delete with object
 ```C#
 
 //Throw exeption if state not found
@@ -48,9 +48,9 @@ state1.TryDelete(out bool result);
 
 ```
 
-## Entry
+### Entry
 Triggered after invoke transition. You can set many action for one state, but transition will be invoke that was called last
-### Action Syntax
+#### Action Syntax
 [Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Parameters)
 ```C#
 void ActionOnEtnry(State state, Dictionary<string, object> parameters)
@@ -59,7 +59,7 @@ void ActionOnEtnry(State state, Dictionary<string, object> parameters)
  state.StateMachine.InvokeTransition("Transition1");
 }
 ```
-### Add action
+#### Add action
 ```C#
 //you can set action with add
 State state1 = stateMachine.AddState("State1", actionOnEntry: ActionOnEtnry);
@@ -72,7 +72,7 @@ state1.OnEntry(ActionOnEtnry);
 ```
 ### Exit
 Triggered after entry to state. You can set many action for one state, but transition will be invoke that was called last
-### Action Syntax
+#### Action Syntax
 [Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Parameters)
 ```C#
 void ActionOnExit(State state, Dictionary<string, object> parameters)
@@ -81,7 +81,7 @@ void ActionOnExit(State state, Dictionary<string, object> parameters)
  state.StateMachine.InvokeTransition("Transition1");
 }
 ```
-### Add action
+#### Add action
 ```C#
 //you can set action with add
 State state1 = stateMachine.AddState("State1", actionOnExit: ActionOnExit);
