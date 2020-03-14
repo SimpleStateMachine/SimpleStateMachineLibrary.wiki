@@ -1,4 +1,3 @@
-## Documentation
 * [[StateMachine]]
 * [[State]]
 * [[Transition]]
