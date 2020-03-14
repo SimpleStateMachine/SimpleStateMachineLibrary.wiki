@@ -53,7 +53,7 @@ data.TryDelete(out bool result);
 ## Change
 ### Action Syntax
 ```C#
-void ActionOnChange(Data data, object oldValue, object newValue)
+void ActionOnChange(Data data, object newValue)
 {
 
 }
