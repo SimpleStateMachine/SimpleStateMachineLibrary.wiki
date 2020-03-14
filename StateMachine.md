@@ -18,3 +18,17 @@ You can export state machine to xml
 stateMachine.ToXDocument(filePath);
 ```
 ### Logging
+For logging you need use ILogger
+```C#
+//Example create logger
+var loggerFactory = LoggerFactory.Create(builder => { builder.AddConsole().AddDebug().SetMinimumLevel(LogLevel.Debug); });
+
+var logger = loggerFactory.CreateLogger<StateMachine>();
+
+
+StateMachine stateMachine = new StateMachine(logger);
+
+StateMachine stateMachine = StateMachine.FromXDocument("fileName.xml", logger);
+
+StateMachine stateMachine = new StateMachine("fileName.xml", logger);
+```
