@@ -61,11 +61,11 @@ void ActionOnChange(Data data, object oldValue, object newValue)
 ### Add action
 ```C#
 //you can set action with add
-State state1 = stateMachine.AddState("State1", actionOnEntry: ActionOnEtnry);
+Data data = stateMachine.AddData("Key1", Value1, ActionOnChange);
 
 //you can set action after add
-State state1 = stateMachine.AddState("State1").OnEntry(ActionOnEtnry);
+Data data = stateMachine.TryAddData(out bool result, "Key1", Value1, ActionOnChange);
 
-state1.OnEntry(ActionOnEtnry); 
+data.OnChange(ActionOnChange);
   
 ```
