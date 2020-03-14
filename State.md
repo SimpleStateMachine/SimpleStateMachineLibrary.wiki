@@ -1,11 +1,11 @@
-## Сontent
+### Сontent
 * [Create](#Create)
 * [Get](#Get)
 * [Delete](#Delete)
 * [Entry](#Entry)
 * [Exit](#Exit)
 
-## Create
+### Create
 ```C#
 //Throw exeption if state already exist
 State state1 = stateMachine.AddState("State1");
@@ -70,7 +70,7 @@ State state1 = stateMachine.AddState("State1").OnEntry(ActionOnEtnry);
 state1.OnEntry(ActionOnEtnry); 
   
 ```
-## Exit
+### Exit
 Triggered after entry to state. You can set many action for one state, but transition will be invoke that was called last
 ### Action Syntax
 [Read about action parameters](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Parameters)
