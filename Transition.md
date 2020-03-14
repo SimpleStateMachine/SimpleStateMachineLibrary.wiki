@@ -5,7 +5,7 @@
 * [Invoke](#Invoke)
 * [Parameters](#Parameters)
 
-## Create
+#### Create
 You can add transition set states object or states name
 ```C#
 //Throw exeption if transition already exist
@@ -45,7 +45,7 @@ Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transit
 Transition transition1 = state2.TryAddTransitionToThis(out bool result, "Transition1", "state1");
 ```
 
-## Get
+#### Get
 ```C#
 //Throw exeption if transition not found
 Transition transition1 = stateMachine.GetTransition("Transition1");
@@ -100,15 +100,15 @@ Dictionary<string, Transition> transitions = state2.TryGetTransitionsToThis(out 
  
             
 
-## Delete
-### Delete with name
+#### Delete
+##### Delete with name
 ```C#
  //Throw exeption if transition not found
 stateMachine.DeleteTransition("Transition1");
 
 stateMachine.TryDeleteTransition("Transition1");
 ```
-### Delete with object
+##### Delete with object
 ```C#
 
 //Throw exeption if transition not found
@@ -122,16 +122,16 @@ transition1.Delete();
 transition1.TryDelete(out bool result);
 ```
 
-## Entry
+#### Entry
 Triggered on transition from state. You can set many action for one transition
-### Action Syntax
+##### Action Syntax
 ```C#
 void ActionOnInvoke(Transition transition, Dictionary<string, object> parameters)
 {
 
 }
 ```
-### Add action
+##### Add action
 ```C#
 
 //you can set action with add
@@ -143,7 +143,7 @@ Transition transition1 = stateMachine.AddTransition("Transition1", state1, state
 transition1.OnInvoke(ActionOnInvoke);
 ```
 
-## Invoke
+#### Invoke
 _Transition invoke after entry and exit state (state from for transition) events_
 
 ```C#
@@ -154,7 +154,7 @@ state.StateMachine.InvokeTransition(transition1);
 
 transition1.Invoke();
 ```
-## Parameters
+#### Parameters
 You can add parameters for invoke transition.
 #### It's parameters will be use in:
 * Invoke Transition
