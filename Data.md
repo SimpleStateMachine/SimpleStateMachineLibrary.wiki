@@ -29,10 +29,10 @@ Data data = stateMachine.TryGetData("Key1", out bool result);
 ### Delete with name
 ```C#
 
-//Throw exeption if state not found
-stateMachine.DeleteState("State1");
+//Throw exeption if data not found
+stateMachine.DeleteData("Key1");
 
-stateMachine.TryDeleteState("State1");
+stateMachine.TryDeleteData("Key1", out bool result);;
 
 ```
 ### Delete with object
@@ -43,10 +43,10 @@ stateMachine.DeleteState(state1);
 
 stateMachine.TryDeleteState(state1);
 
-//Throw exeption if state already delete from state machine
-state1.Delete();
+//Throw exeption if data already delete from state machine
+data.Delete();
 
-state1.TryDelete(out bool result);
+data.TryDelete(out bool result);
 
 ```
 
