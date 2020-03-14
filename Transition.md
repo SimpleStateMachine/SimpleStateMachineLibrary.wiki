@@ -24,6 +24,7 @@ Transition transition1 = stateMachine.TryAddTransition(out bool result, "Transit
 You can add transition from this state
 ```C#
 //Throw exeption if transition already exist
+//Add transition from state1 to state2
 Transition transition1 = state1.AddTransitionFromThis("Transition1", state2);
 Transition transition1 = state1.AddTransitionFromThis("Transition1", "state2");
 
@@ -35,6 +36,7 @@ Transition transition1 = state1.TryAddTransitionFromThis(out bool result, "Trans
 You can add transition to this state
 ```C#
 //Throw exeption if transition already exist
+//Add transition from state1 to state2
 Transition transition1 = state2.AddTransitionToThis("Transition1", state1);
 Transition transition1 = state2.AddTransitionToThis("Transition1", "state1");
 
@@ -142,6 +144,7 @@ transition1.OnInvoke(ActionOnInvoke);
 ```
 
 ## Invoke
+_Transition invoke after entry and exit state (state from for transition) events_
 
 ```C#
 
