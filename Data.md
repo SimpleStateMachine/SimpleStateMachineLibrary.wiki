@@ -9,20 +9,20 @@ Data need for sharing between states.
 
 ## Create
 ```C#
-//Throw exeption if state already exist
-State state1 = stateMachine.AddState("State1");
+//Throw exeption if data already exist
+Data data = stateMachine.AddData("Key1", Value1);
 
-//Return null if state already exist
-State state1 = stateMachine.TryAddState(out bool result, "State1");
+//Return null if data already exist
+Data data = stateMachine.TryAddData(out bool result, "Key1", Value1);
 ```
 
 ## Get
 ```C#
-//Throw exeption if state not found
-State state1 = stateMachine.GetState("State1");
+//Throw exeption if data not found
+Data data = stateMachine.GetData("Key1");
 
-//Return null if state not found
-State state1 = stateMachine.TryGetState("State1", out bool result);
+//Return null if data not found
+Data data = stateMachine.TryGetData("Key1", out bool result);
 ```
 
 ## Delete
