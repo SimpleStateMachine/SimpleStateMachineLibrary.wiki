@@ -15,7 +15,7 @@ StateMachine stateMachine = new StateMachine("fileName.xml");
 You can export state machine to xml
 
 ```C#
-stateMachine.ToXDocument(filePath);
+stateMachine.ToXDocument("fileName.xml");
 ```
 ### Logging
 For logging you need use ILogger
