@@ -1,6 +1,7 @@
 ## Сontent
 * [Create](#Create)
 * [Get](#Get)
+* [Exists](#Exists)
 * [Delete](#Delete)
 * [Invoke](#Invoke)
 * [Parameters](#Parameters)
@@ -97,9 +98,13 @@ Dictionary<string, Transition> transitions = state2.GetTransitionsToThis();
 //Return empty dictionary if transitions not found
 Dictionary<string, Transition> transitions = state2.TryGetTransitionsToThis(out bool result);
 ```
- 
-            
 
+### Exists
+```C#
+//You can check on exists
+bool Transition1IsExists = stateMachine.TransitionExists("Transition1")
+``` 
+          
 #### Delete
 ##### Delete with name
 ```C#
