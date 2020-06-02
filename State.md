@@ -1,6 +1,7 @@
 ## Сontent
 * [Create](#Create)
 * [Get](#Get)
+* [Exists](#Exists)
 * [Delete](#Delete)
 * [Entry](#Entry)
 * [Exit](#Exit)
@@ -21,6 +22,11 @@ State state1 = stateMachine.GetState("State1");
 
 //Return null if state not found
 State state1 = stateMachine.TryGetState("State1", out bool result);
+```
+### Exists
+```C#
+//You can check on exists
+bool state1IsExists = stateMachine.StateExists("State1");
 ```
 
 ### Delete
