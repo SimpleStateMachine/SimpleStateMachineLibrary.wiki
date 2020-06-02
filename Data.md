@@ -4,6 +4,7 @@ Data need for sharing between states.
 ## Сontent
 * [Create](#Create)
 * [Get](#Get)
+* [Exists](#Exists)
 * [Delete](#Delete)
 * [Change](#Change)
 
@@ -23,6 +24,11 @@ Data data = stateMachine.GetData("Key1");
 
 //Return null if data not found
 Data data = stateMachine.TryGetData("Key1", out bool result);
+```
+### Exists
+```C#
+//You can check on exists
+bool dataKey1IsExists = stateMachine.DataExists("key1")
 ```
 
 ### Delete
