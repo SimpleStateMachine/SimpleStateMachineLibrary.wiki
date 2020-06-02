@@ -1,7 +1,13 @@
 ## Сontent
+* [Create](#Create)
 * [Import](#Import)
 * [Export](#Export)
 * [Logging](#Logging)
+
+### Create
+```C#
+StateMachine stateMachine = new StateMachine();
+```
 
 ### Import
 You can import state machine to xml
