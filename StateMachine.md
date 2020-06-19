@@ -24,7 +24,7 @@ You can export state machine to xml
 stateMachine.ToXDocument("fileName.xml");
 ```
 ### Logging
-For logging you need use ILogger
+For logging you need use ILogger [Create](https://github.com/SimpleStateMachine/SimpleStateMachineLibrary/wiki/Transition#Create)
 ```C#
 //Example create logger
 var loggerFactory = LoggerFactory.Create(builder => { builder.AddConsole().AddDebug().SetMinimumLevel(LogLevel.Debug); });
