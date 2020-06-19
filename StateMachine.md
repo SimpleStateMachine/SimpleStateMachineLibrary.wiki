@@ -24,7 +24,7 @@ You can export state machine to xml
 stateMachine.ToXDocument("fileName.xml");
 ```
 ### Logging
-For logging you need use ILogger [Create](#Create)
+For logging you need use ILogger
 ```C#
 //Example create logger
 var loggerFactory = LoggerFactory.Create(builder => { builder.AddConsole().AddDebug().SetMinimumLevel(LogLevel.Debug); });
